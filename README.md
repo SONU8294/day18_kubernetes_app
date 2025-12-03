@@ -1,4 +1,4 @@
-🚀 Day 18 – Kubernetes Mini Project
+## 🚀 Day 18 – Kubernetes Mini Project
 
 Deploying a Flask + MySQL Application on Minikube Using Deployments, Services & ConfigMaps
 
@@ -10,7 +10,7 @@ Flask App (web)  ---> talks to --->  MySQL Database
   Web Service (NodePort)         MySQL Service (ClusterIP)
 
 
-📁 Project Structure
+## 📁 Project Structure
 
 day18-kubernetes-app/
  ├── app/
@@ -24,7 +24,7 @@ day18-kubernetes-app/
  └── README.md
 
 
-🔧 1. Create Namespace
+## 🔧 1. Create Namespace
 
 apiVersion: v1
 kind: Namespace
@@ -35,7 +35,7 @@ Apply:
 
 kubectl apply -f namespace.yaml
 
-🗄️ 2. MySQL Deployment + Service
+## 🗄️ 2. MySQL Deployment + Service
 
 File: mysql-deployment.yaml
 
@@ -49,7 +49,7 @@ Apply:
 
 kubectl apply -f mysql-deployment.yaml -n devops-app
 
-🌐 3. Flask Web App Deployment + Service
+## 🌐 3. Flask Web App Deployment + Service
 
 File: web-deployment.yaml
 
@@ -63,7 +63,7 @@ Apply:
 kubectl apply -f web-deployment.yaml -n devops-app
 
 
-🐳 4. Build & Push Docker Image
+## 🐳 4. Build & Push Docker Image
 
 Inside the app/ directory:
 
@@ -75,7 +75,7 @@ Push to Docker Hub
 
 docker push yourdockerid/day18-web-app
 
-🚦 5. Run the App on Minikube
+## 🚦 5. Run the App on Minikube
 Start Minikube
 
 minikube start --addons=ingress
@@ -84,7 +84,7 @@ Check Pods
 
 kubectl get pods -n devops-app
 
-🌍 6. Access the Web App
+## 🌍 6. Access the Web App
 
 minikube service web-service -n devops-app --url
 
@@ -92,7 +92,7 @@ output:
 
 http://127.0.0.1:34419/
 
-📝 7. Flask App Code (app.py)
+## 📝 7. Flask App Code (app.py)
 
 from flask import Flask
 import mysql.connector
@@ -118,7 +118,7 @@ def home():
 app.run(host="0.0.0.0", port=5000)
 
 
-🎉 Result
+## 🎉 Result
 
 ✔ Flask App is deployed
 ✔ MySQL deployed with Service
